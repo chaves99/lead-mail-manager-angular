@@ -1,0 +1,38 @@
+<div style="padding: 40px;">
+  <div style=" margin-bottom: 20px;">
+    <mat-form-field style="border: 0px solid yellow; width: 100%; margin: auto;">
+      <mat-label>Group Name</mat-label>
+      <input matInput type="text" [(ngModel)]="newGroupInput" (keyup.enter)="onSaveNewGroup()">
+    </mat-form-field>
+    <button matButton="tonal" type="button" [disabled]="newGroupInput.length === 0" (click)="onSaveNewGroup()">
+      Save
+    </button>
+  </div>
+
+  <mat-list role="list">
+    @for (group of getGroupResource.value(); track $index) {
+      <mat-list-item role="listitem" style="border: 2px solid var(--mat-sys-on-primary); margin-bottom: 3px; border-radius: 10px;">
+        {{ group.id }} - {{ group.name }}
+        <div matListItemMeta>
+          <button matIconButton [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="onOpenDetail(group)">
+              <mat-icon>info</mat-icon>
+              Details
+            </button>
+            <button mat-menu-item (click)="onDelete(group)">
+              <mat-icon>delete</mat-icon>
+              Delete
+            </button>
+          </mat-menu>
+        </div>
+      </mat-list-item>
+    } @empty {
+      <div style="">
+        <p style="text-align: center; font-size: 1.4rem">No groups!</p>
+      </div>
+    }
+  </mat-list>
+</div>

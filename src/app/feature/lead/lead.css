@@ -1,0 +1,24 @@
+.lead-container {
+  padding: 90px;
+}
+
+.name-checkbox-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 1300px) {
+  .lead-container {
+    padding: 30px;
+  }
+
+  .name-checkbox-container {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .lead-container {
+    padding: 5px;
+  }
+}

@@ -3,19 +3,17 @@
     <mat-expansion-panel-header>
       <mat-panel-title>Filter</mat-panel-title>
     </mat-expansion-panel-header>
-    <div style="padding: 30px;">
-
+    <div class="filter-content-container">
       <!-- NULL/NOT NULL LEAD NAME FLAG -->
-      <mat-radio-group
-        color="accent"
-        style="border: 1px solid var(--mat-sys-outline-variant); padding: 15px; border-radius: 10px;"
-        [(ngModel)]="filterFormModel.nameTypeFilter">
-        <mat-radio-button value="NOT_NULL_NAME">Only leads with name.</mat-radio-button>
-        <mat-radio-button value="NULL_NAME">Only leads without name.</mat-radio-button>
-        <button matButton="" (click)="filterFormModel.nameTypeFilter = undefined">
-          Clean
-        </button>
-      </mat-radio-group>
+      <div class="name-checkbox-container">
+        <mat-radio-group [(ngModel)]="filterFormModel.nameTypeFilter">
+          <mat-radio-button value="NOT_NULL_NAME">Only leads with name.</mat-radio-button>
+          <mat-radio-button value="NULL_NAME">Only leads without name.</mat-radio-button>
+          <button matButton="" (click)="filterFormModel.nameTypeFilter = undefined">
+            Clean
+          </button>
+        </mat-radio-group>
+      </div>
 
       <!-- NAME FILTER -->
       <mat-form-field style="width: 100%; margin-top: 10px;">
@@ -78,7 +76,7 @@
       </mat-form-field>
 
       <!-- SINCE FROM DATE FIELD -->
-      <mat-form-field style="margin-top: 5px;">
+      <mat-form-field class="responsive-field">
         <mat-label>Emails enviados antes de</mat-label>
         <input matInput [(ngModel)]="filterFormModel.sentEmailBeforeDate" [matDatepicker]="dp3">
         <mat-hint>MM/DD/YYYY</mat-hint>
@@ -87,12 +85,12 @@
       </mat-form-field>
 
       <!-- QUANTITY SENT -->
-      <mat-form-field style="margin-left: 10px;margin-top: 20px; width: auto;">
+      <mat-form-field class="responsive-field">
         <mat-label>Quantity Sent</mat-label>
         <input matInput type="number" [(ngModel)]="filterFormModel.sentQuantity" />
       </mat-form-field>
 
-      <mat-form-field style="margin-left: 10px; margin-top: 20px; width: auto;">
+      <mat-form-field class="responsive-field">
         <mat-label>Page size</mat-label>
         <mat-select [(ngModel)]="filterFormModel.pageSize" (selectionChange)="onSelectPageSize($event)">
           <mat-option value="5">5</mat-option>
@@ -100,6 +98,15 @@
           <mat-option value="15">15</mat-option>
           <mat-option value="20">20</mat-option>
           <mat-option value="30">30</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field style="width: 100%; margin-top: 10px;">
+        <mat-label>Exclude Groups</mat-label>
+        <mat-select [(ngModel)]="filterFormModel.groupIdExclude" multiple>
+          @for (group of groupResource.value(); track group.id) {
+            <mat-option [value]="group.id">{{group.name}}</mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>

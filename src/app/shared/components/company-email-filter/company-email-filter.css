@@ -1,0 +1,31 @@
+.mat-expansion-panel-body {
+  padding: 0 0 0 0 !important;
+  background-color: #f0f0f0;
+}
+
+.name-checkbox-container {
+  border: 1px solid var(--mat-sys-outline-variant);
+  padding: 15px; border-radius: 10px;
+}
+
+.responsive-field {
+  margin-top: 5px;
+  margin-right: 10px;
+}
+
+@media (max-width: 1300px) {
+  .mat-expansion-panel-body {
+    padding: 15px !important;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .mat-expansion-panel-body {
+    padding: 5px !important;
+  }
+
+  .responsive-field {
+    width: 100%;
+  }
+}

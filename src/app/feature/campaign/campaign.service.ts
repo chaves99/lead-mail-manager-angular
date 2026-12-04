@@ -21,5 +21,6 @@ export interface CampaignExecution {
   description: string;
   templateId: number;
   limit?: number;
-  filter: FilterFormModel;
+  filter?: FilterFormModel;
+  leadIds?: number[];
 }

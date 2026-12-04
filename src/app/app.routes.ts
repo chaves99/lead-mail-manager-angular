@@ -22,5 +22,9 @@ export const routes: Routes = [
     path: 'campaign/:id',
     loadComponent: () => import('./feature/campaign/').then(m => m.CampaignDetail)
   },
+  {
+    path: 'group',
+    loadComponent: () => import('./feature/lead-group/').then(m => m.LeadGroup)
+  }
 ];
 

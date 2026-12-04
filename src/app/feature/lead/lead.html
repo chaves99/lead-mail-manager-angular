@@ -1,4 +1,4 @@
-<div style="padding: 30px;">
+<div class="lead-container">
   <div style="margin-bottom: 40px;">
     <app-company-email-filter (filterOutput)="onApplyFilter($event)"></app-company-email-filter>
   </div>
@@ -29,6 +29,10 @@
                 <mat-icon>more_vert</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
+                <button (click)="onAddLeadToGroup(email)" mat-menu-item>
+                  <mat-icon>groups</mat-icon>
+                  <span>Add to group</span>
+                </button>
                 <button (click)="onDelete(email.id)" mat-menu-item>
                   <mat-icon>delete</mat-icon>
                   <span>Delete</span>

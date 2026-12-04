@@ -1,4 +1,4 @@
-import { Component, output, viewChild } from '@angular/core';
+import { Component, inject, output, viewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
+import { LeadGroupService } from '../../../feature/lead-group';
 
 @Component({
   selector: 'app-company-email-filter',
@@ -39,10 +40,15 @@ import { MatSelectChange, MatSelectModule } from '@angular/material/select';
     provideNativeDateAdapter()
   ],
   templateUrl: './company-email-filter.html',
+  styleUrl: './company-email-filter.css'
 })
 export class CompanyEmailFilter {
 
   filterOutput = output<FilterFormModel>();
+
+  private readonly groupService = inject(LeadGroupService);
+
+  groupResource = this.groupService.getGroupsResource();
 
   accordion = viewChild.required(MatAccordion);
 
@@ -52,6 +58,7 @@ export class CompanyEmailFilter {
     emailExclude: [],
     emailInclude: [],
     names: [],
+    groupIdExclude: [],
   };
 
   constructor() {
@@ -140,4 +147,5 @@ export interface FilterFormModel {
   names: string[];
   nameTypeFilter?: 'NULL_NAME' | 'NOT_NULL_NAME';
   sentEmailBeforeDate?: Date;
+  groupIdExclude: number[];
 }

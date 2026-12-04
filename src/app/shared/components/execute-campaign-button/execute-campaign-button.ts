@@ -20,6 +20,8 @@ import { FilterFormModel } from '../company-email-filter/company-email-filter';
 export class ExecuteCampaignButton {
 
   filter = input<FilterFormModel>();
+  leadIds = input<number[]>();
+  limitFieldRequired = input<boolean>(true);
 
   private readonly templateDialog = inject(MatDialog);
   private readonly snackbarService = inject(MatSnackBar);
@@ -31,15 +33,18 @@ export class ExecuteCampaignButton {
   onExecuteCampaign() {
     const templates = this.templatesFetch.value();
     this.templateDialog.open(TemplateDialogComponent, {
-      data: templates,
+      data: {
+        templates: templates,
+        limitRequired: this.limitFieldRequired()
+      },
     }).afterClosed().subscribe(value => {
-      const filter = this.filter();
-      if (value !== undefined && value.templateId && value.description && filter) {
+      if (value !== undefined && value.templateId && value.description) {
         const request: CampaignExecution = {
           templateId: value.templateId,
           description: value.description,
           limit: value.limit,
-          filter: filter,
+          filter: this.filter(),
+          leadIds: this.leadIds(),
         };
         this.campaignService.executeCampaign(request).subscribe({
           next: () => this.snackbarService.open("Sucesso ao agendar emails", "Fechar"),
@@ -69,7 +74,7 @@ export class ExecuteCampaignButton {
       <mat-form-field style="margin-top: 20px; width: 100%;">
         <mat-label>Templates</mat-label>
         <mat-select [(ngModel)]="templateId">
-        @for(t of data; track t) {
+        @for(t of data.templates; track t) {
           <mat-option [value]="t.id">{{ t.name }}</mat-option>
         }
         </mat-select>
@@ -97,7 +102,7 @@ export class ExecuteCampaignButton {
 })
 export class TemplateDialogComponent {
   readonly dialogRef = inject(MatDialogRef<TemplateDialogComponent>);
-  readonly data = inject<TemplateResource[]>(MAT_DIALOG_DATA);
+  readonly data = inject<{ templates: TemplateResource[], limitRequired: boolean }>(MAT_DIALOG_DATA);
 
   private readonly snackbar = inject(MatSnackBar);
 
@@ -106,6 +111,11 @@ export class TemplateDialogComponent {
   limit = model<number>();
 
   onConfirm(): void {
+    const limitField = this.limit();
+    if (this.data.limitRequired && (limitField === undefined || limitField === 0)) {
+      this.snackbar.open("Todos os campos são obrigatórios!", "Fechar", { duration: 6 * 1000 })
+      return;
+    }
     const templateId = this.templateId();
     const desc = this.description();
     if (templateId && templateId > 0 && desc && desc.length > 0)
@@ -114,6 +124,7 @@ export class TemplateDialogComponent {
       this.snackbar.open("Todos os campos são obrigatórios!", "Fechar", { duration: 6 * 1000 })
     }
   }
+
 
   onNoClick(): void {
     this.dialogRef.close();
