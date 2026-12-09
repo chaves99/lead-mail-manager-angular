@@ -10,8 +10,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { LeadGroupEntity, LeadGroupService } from './lead-group.service';
 import { ConfirmationDialog, ExecuteCampaignButton } from '../../shared';
+import { LeadGroupEntity, LeadGroupService } from './lead-group.service';
 
 @Component({
   selector: 'app-lead-group',
@@ -23,7 +23,8 @@ import { ConfirmationDialog, ExecuteCampaignButton } from '../../shared';
     MatButtonModule,
     FormsModule,
     MatMenuModule,
-    MatIconModule
+    MatIconModule,
+    MatProgressSpinnerModule
   ]
 })
 export class LeadGroup implements OnInit {
@@ -34,12 +35,15 @@ export class LeadGroup implements OnInit {
 
   newGroupInput = '';
 
+  isSavingGroup = false;
+
   getGroupResource = this.leadGroupService.getGroupsResource();
 
   ngOnInit(): void {
   }
 
   onSaveNewGroup() {
+    this.isSavingGroup = true;
     this.leadGroupService.create(this.newGroupInput).subscribe({
       next: () => {
         this.snackbarService.open("Group created succesfully.", "Ok", {
@@ -47,8 +51,12 @@ export class LeadGroup implements OnInit {
         });
         this.getGroupResource.reload();
         this.newGroupInput = '';
+        this.isSavingGroup = false;
       },
-      error: () => this.snackbarService.open("Erro to create group.", "Ok", { duration: 4000 }),
+      error: () => {
+        this.snackbarService.open("Erro to create group.", "Ok", { duration: 4000 });
+        this.isSavingGroup = false;
+      },
     });
   }
 

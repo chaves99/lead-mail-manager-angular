@@ -2,10 +2,17 @@
   <div style=" margin-bottom: 20px;">
     <mat-form-field style="border: 0px solid yellow; width: 100%; margin: auto;">
       <mat-label>Group Name</mat-label>
-      <input matInput type="text" [(ngModel)]="newGroupInput" (keyup.enter)="onSaveNewGroup()">
+      <input matInput type="text" [(ngModel)]="newGroupInput" (keyup.enter)="onSaveNewGroup()" [disabled]="isSavingGroup">
     </mat-form-field>
-    <button matButton="tonal" type="button" [disabled]="newGroupInput.length === 0" (click)="onSaveNewGroup()">
+    <button matButton="tonal" [showProgress]="isSavingGroup" type="button" [disabled]="(newGroupInput.length === 0 || isSavingGroup)" (click)="onSaveNewGroup()">
       Save
+      <mat-progress-spinner
+        progressIndicator
+        mode="indeterminate"
+        diameter="20"
+        aria-label="Loading"
+        tabindex=""
+      />
     </button>
   </div>
 
